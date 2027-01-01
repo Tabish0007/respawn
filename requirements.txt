@@ -1,0 +1,4 @@
+# Runtime dependencies: standard library only
+# Development dependencies:
+pytest>=7.0
+flake8>=6.0
