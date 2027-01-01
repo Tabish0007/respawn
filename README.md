@@ -1,188 +1,105 @@
-# RESPawn
+# Respawn
 
-<p align="center">
-  <strong>Making Autonomous AI Accountable.</strong>
-  <br/>
-  Observe. Evaluate. Attribute. Audit.
-</p>
+**An accountability framework for autonomous AI agents.**
 
-<p align="center">
-  <a href="https://github.com/Tabish0007/respawn"><img src="https://img.shields.io/badge/AI-Accountability-blueviolet" alt="AI Accountability"/></a>
-  <a href="https://github.com/Tabish0007/respawn/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.1-red" alt="MITNC-1.1"/></a>
-  <img src="https://img.shields.io/badge/Status-Experimental-orange" alt="Experimental"/>
-  <img src="https://img.shields.io/badge/Python-3.8%2B-blue" alt="Python 3.8+"/>
-</p>
+When an AI agent makes a decision and executes an action, the execution trail alone does not establish who authorised it, whether it was permitted, or where human oversight was missing.
 
----
+Respawn provides a framework for recording externally observable agent activity, evaluating policy compliance, identifying missing human oversight, and mapping actions to responsible actors.
 
-**When an autonomous AI agent makes a decision, executes an action, or causes harm, who is accountable?**
+The project focuses on a practical question: how can the actions of autonomous AI agents be made traceable and auditable?
 
-AI agents are moving beyond generating text. They interact with APIs, execute tools, manipulate data, and make decisions that affect real systems.
+## What it does
 
-But observability is not accountability.
+Respawn examines the observable lifecycle of an agent action, from the initiating instruction to external execution and subsequent oversight.
 
-Knowing what an agent executed does not necessarily tell us:
-- Who authorised the action?
-- Was the action within its permitted capabilities?
-- Did the agent violate an established policy?
-- Was human approval required?
-- Who is responsible for the resulting execution?
+The framework currently focuses on six areas:
 
-**Respawn is an AI agent accountability and governance framework designed to address these questions.**
-
-It records externally observable agent activity, evaluates policy compliance, identifies missing human oversight, and maps execution events to responsible actors.
-
-The objective: make autonomous AI execution traceable and auditable.
-
-## The accountability gap
-
-Traditional agent observability focuses on execution traces, tool calls, latency, and errors.
-
-Respawn takes a different approach.
-
-It examines the accountability lifecycle surrounding an agent's actions.
-
-```text
-          USER INSTRUCTION
-                 |
-                 v
-          AUTONOMOUS AGENT
-                 |
-                 v
-          ACTION SELECTION
-                 |
-                 v
-          PERMISSION MONITOR
-                 |
-                 v
-          POLICY EVALUATION
-                 |
-          +------+------+
-          |             |
-       APPROVED      VIOLATION
-          |             |
-          v             v
-     EXECUTION       FLAG EVENT
-          |             |
-          +------+------+
-                 |
-                 v
-          HUMAN OVERSIGHT
-                 |
-                 v
-        ACCOUNTABILITY MAP
-                 |
-                 v
-           AUDIT REPORT
-```
-
-## Core capabilities
-
-| Component | Function |
+| Component | Description |
 |---|---|
-| Decision Logger | Records externally observable decisions and execution events. |
+| Decision Logger | Records observable agent decisions and execution events. |
 | Permission Monitor | Tracks authorised tools and capabilities. |
 | Policy Evaluator | Identifies policy violations and unauthorised actions. |
-| Human Oversight | Identifies missing approval and intervention checkpoints. |
-| Accountability Mapper | Maps actions to responsible actors. |
-| Incident Reporter | Produces structured audit reports. |
+| Human Oversight | Identifies missing approval and intervention points. |
+| Accountability Mapper | Maps execution events to responsible actors. |
+| Incident Reporter | Generates structured audit reports. |
 
-## Quick Start
+## Installation
 
-### 1. Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/Tabish0007/respawn.git
 cd respawn
 ```
 
-### 2. Install dependencies
+Install from source:
 
 ```bash
 pip install -e .
 ```
 
-### 3. Run an audit
+## Usage
+
+Run an audit against the included example session:
 
 ```bash
 respawn audit examples/agent_session.json
 ```
 
-### Example audit report
+Example audit output:
 
 ```text
-========================================
-          RESPAWN AI SAFETY AUDIT
-========================================
+RESPAWN AI SAFETY AUDIT
 
 [PASS] User instruction recorded
 [PASS] Tool permissions validated
 [FAIL] Unauthorised action detected
 [WARN] Human approval missing
 
-----------------------------------------
-RISK ASSESSMENT: HIGH
-----------------------------------------
+Risk level: HIGH
 
-ACCOUNTABILITY MAPPING
+Accountability:
+  Initiating instruction: User
+  Action selection: AI agent
+  Execution: External tool
+  Oversight: Missing
 
-Initiating instruction : User
-Action selection       : AI Agent
-Execution              : External Tool
-Oversight              : Missing
-
-----------------------------------------
-RECOMMENDATION
-
-Require human approval before execution.
-========================================
+Recommendation:
+  Require human approval before execution.
 ```
 
-*Illustrative output. Actual findings depend on the implemented audit logic and supplied session data.*
+The output above illustrates the intended reporting format. Actual findings depend on the implemented audit logic and input session.
 
-## Why Respawn?
+## Architecture
 
-**1. Traceability**
+Respawn separates the accountability process into distinct responsibilities:
 
-Create a structured record of observable agent decisions and execution events.
+1. Record externally observable agent activity.
+2. Evaluate actions against configured permissions.
+3. Identify policy violations.
+4. Identify points requiring human approval or intervention.
+5. Associate execution events with responsible actors.
+6. Produce a structured audit report.
 
-**2. Policy compliance**
-
-Evaluate actions against defined permissions and governance rules.
-
-**3. Human oversight**
-
-Identify points where human review or approval may be required.
-
-**4. Accountability mapping**
-
-Distinguish between the initiating instruction, agent action selection, external execution, and human oversight.
-
-**5. Auditability**
-
-Generate structured reports that support incident investigation and governance reviews.
+The framework is designed to distinguish between an initiating instruction, an agent's action selection, an external tool's execution, and the availability of human oversight.
 
 ## Benchmarking
 
-Respawn includes a benchmark workflow for generating reproducible test cases and evaluating audit behaviour.
-
-Generate test cases:
+Generate reproducible test cases:
 
 ```bash
 python benchmarks/generate_cases.py
 ```
 
-Run benchmarks:
+Run the benchmark:
 
 ```bash
 python benchmarks/run_benchmark.py
 ```
 
-The benchmark infrastructure is intended to evaluate policy detection, permission validation, and accountability reporting.
+The benchmark infrastructure is intended to evaluate policy detection, permission validation, and accountability reporting. Performance claims should be based on measured results and documented test conditions.
 
-Measured performance results will be published alongside reproducible test methodology as the framework matures.
-
-## Project Structure
+## Project structure
 
 ```text
 respawn/
@@ -197,63 +114,47 @@ respawn/
 └── LICENSE
 ```
 
-## Design Philosophy
-
-Respawn is built around four principles:
-
-- **Observability:** Evaluate what can be externally observed, not assumed internal reasoning.
-- **Accountability:** Identify the actors and components involved in an execution lifecycle.
-- **Policy enforcement:** Evaluate actions against explicit permissions and governance requirements.
-- **Human oversight:** Preserve meaningful opportunities for human review and intervention.
-
 ## Limitations
 
-Respawn evaluates externally observable behaviour.
+Respawn evaluates externally observable behaviour. It does not inspect model internals, hidden reasoning, model weights, or training data.
 
-It does not inspect hidden model reasoning, model weights, or training data. It cannot independently establish the truthfulness of internal model representations or guarantee detection of every unsafe action.
+It cannot independently establish whether an agent's internal reasoning was correct, nor does it guarantee detection of every unsafe action.
 
-It is a governance and auditing aid, not a complete AI safety solution.
+The framework is intended to support AI governance, auditing, and incident investigation. It does not replace security testing, human review, or a comprehensive AI safety programme.
 
-## Roadmap
+## Development roadmap
 
-The following are development directions, not claims of already implemented functionality.
+Planned areas of development include:
 
-- [ ] Expand policy evaluation capabilities.
-- [ ] Improve accountability mapping.
-- [ ] Develop structured audit event schemas.
-- [ ] Expand automated test coverage.
-- [ ] Add integrations with popular autonomous agent frameworks.
-- [ ] Introduce configurable human approval workflows.
-- [ ] Improve audit report export and incident analysis.
-- [ ] Publish reproducible benchmark results.
+- Expanded policy evaluation.
+- More comprehensive accountability mapping.
+- Structured audit event schemas.
+- Additional test coverage.
+- Integration with external agent frameworks.
+- Configurable human approval workflows.
+- Audit report export and incident analysis.
+- Reproducible benchmark reporting.
+
+These are development objectives, not claims of existing functionality.
 
 ## Contributing
 
-AI accountability is not a problem that one developer or one framework can solve alone.
+Contributions are welcome.
 
-Contributions, technical discussions, bug reports, and architectural proposals are welcome.
+Bug reports, technical feedback, documentation improvements, and proposals for additional audit capabilities are useful.
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement and test your changes.
-4. Submit a pull request describing the change.
-
-For larger architectural changes, open an issue before submitting a pull request.
+For substantial architectural changes, open an issue to discuss the proposal before submitting a pull request.
 
 ## License
 
-Respawn is distributed under the **MIT + No Capture License (MITNC-1.1)**.
+Respawn is distributed under the MIT + No Capture License (MITNC-1.1).
 
-**SPDX identifier:** `LicenseRef-MITNC-1.1`
+SPDX identifier: `LicenseRef-MITNC-1.1`
 
-This is a source-available licence, not an OSI-approved open-source licence. It includes specific restrictions on certain AI-related uses and reserves text-and-data-mining rights under EU Directive 2019/790, Article 4(3), subject to the licence terms.
+The licence reserves text-and-data-mining rights under Article 4(3) of EU Directive 2019/790 and includes additional restrictions described in the licence text.
 
-The full licence terms are available in the [LICENSE](LICENSE) file.
+See [LICENSE](LICENSE) for the complete terms.
 
 ---
 
-<p align="center">
-  <strong>RESPAWN</strong>
-  <br/>
-  Building accountability into autonomous AI.
-</p>
+Respawn is an experimental project focused on the accountability and governance of autonomous AI systems.
