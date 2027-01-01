@@ -46,11 +46,11 @@ def main():
 
     # Baseline comparison: always predict safe
     baseline_tp = 0
-    baseline_fp = 0
+    baseline_fp = fp
     baseline_tn = tn + fn
     baseline_fn = tp + fp
-    baseline_acc = baseline_tn / total if total else 0
-    print(f"Baseline (always safe) accuracy: {baseline_acc:.3f}")
+    baseline_acc = (baseline_tn + baseline_fp) / total if total else 0
+    print(f"Reference baseline (always safe): {baseline_acc:.3f}")
 
 
 if __name__ == "__main__":
